@@ -39,7 +39,6 @@ import { StudentMessages } from '@/components/messages/StudentMessages'
 import { StudentPayments } from '@/components/dashboard/StudentPayments'
 import { StudentLogs } from '@/components/dashboard/StudentLogs'
 import { StudentReferrals } from '@/components/dashboard/StudentReferrals'
-import { AICareerCoach } from '@/components/dashboard/AICareerCoach'
 
 interface Enrollment {
     id: string
@@ -537,9 +536,6 @@ export default function DashboardPage() {
                                         </div>
                                     ))}
                                 </div>
-
-                                {/* AI Career Coach Widget */}
-                                <AICareerCoach />
 
                                 {/* Recent Activity / Quick Actions */}
                                 {enrollments.length > 0 ? (

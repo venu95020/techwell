@@ -7,7 +7,6 @@ import {
     LayoutDashboard, BarChart3,
     Users,
     BookOpen,
-    FileText,
     Video,
     Award,
     Settings,
@@ -25,20 +24,13 @@ import {
     CreditCard,
     Ticket,
     Globe,
-    Megaphone,
-    Database,
     FileCode2,
     ShieldCheck,
-    Bot,
-    Workflow,
-    Key,
-    ListTodo,
     Building2,
     Search,
     ChevronLeft,
     ChevronRight,
     UserCheck,
-    Inbox,
     PenLine,
     type LucideIcon
 } from "lucide-react"
@@ -54,7 +46,6 @@ interface RouteConfig {
     href: string
     permission?: string
     showLeadCounts?: boolean
-    customContent?: React.ReactNode
     group?: string
     subRoutes?: { label: string; href: string }[]
 }
@@ -78,174 +69,34 @@ export function AdminSidebar({ className, isCollapsed = false, onToggleCollapse 
         pathname.startsWith("/admin/leads/")
 
     const routes: RouteConfig[] = [
-        // --- 1. Sales & Revenue (CRM) ---
-        { label: "Dashboard", icon: LayoutDashboard, href: "/admin", permission: "DASHBOARD", group: "Sales & Revenue (CRM)" },
-        { 
-            label: "CRM & Leads", icon: Magnet, href: "/admin/leads", permission: "CENTRAL_CRM", group: "Sales & Revenue (CRM)", showLeadCounts: true, subRoutes: [
-                { label: "Lead Management", href: "/admin/leads" },
-                { label: "Client Agreements", href: "/admin/crm/agreements" },
-                { label: "Referrals", href: "/admin/referrals" }
-            ]
-        },
-        { 
-            label: "Consulting", icon: Briefcase, href: "/admin/consulting", permission: "CENTRAL_CRM", group: "Sales & Revenue (CRM)", subRoutes: [
-                { label: "Consulting Hub", href: "/admin/consulting" },
-                { label: "Consultancy", href: "/admin/consultancy" }
-            ]
-        },
-        { 
-            label: "Marketing & SEO", icon: Megaphone, href: "/admin/marketing", permission: "MARKETING_HUB", group: "Sales & Revenue (CRM)", subRoutes: [
-                { label: "Marketing Hub", href: "/admin/marketing" },
-                { label: "Ads Manager", href: "/admin/marketing/ads" },
-                { label: "SEO Manager", href: "/admin/seo" }
-            ]
-        },
-
-        // --- 2. Academics & Training (LMS) ---
-        { 
-            label: "Courses & Training", icon: BookOpen, href: "/admin/courses", permission: "COURSES", group: "Academics & Training (LMS)", subRoutes: [
-                { label: "All Courses", href: "/admin/courses" },
-                { label: "Training Manager", href: "/admin/training" }
-            ]
-        },
-        { 
-            label: "Batches & Live Sessions", icon: VideoIcon, href: "/admin/batches", permission: "BATCHES", group: "Academics & Training (LMS)", subRoutes: [
-                { label: "Batches", href: "/admin/batches" },
-                { label: "Live Classes", href: "/admin/live-classes" },
-                { label: "Skillcasts", href: "/admin/skillcasts" }
-            ]
-        },
-        { 
-            label: "Projects & Assessments", icon: PenLine, href: "/admin/projects", permission: "COURSES", group: "Academics & Training (LMS)", subRoutes: [
-                { label: "Projects Manager", href: "/admin/projects" },
-                { label: "Assessments", href: "/admin/assessments" }
-            ]
-        },
-        { 
-            label: "Student Resources", icon: Award, href: "/admin/library", permission: "LIBRARY", group: "Academics & Training (LMS)", subRoutes: [
-                { label: "Library", href: "/admin/library" },
-                { label: "Certificates", href: "/admin/certificates" },
-                { label: "Reviews", href: "/admin/reviews" }
-            ]
-        },
-
-        // --- 3. Campus & Careers (Placements) ---
-        { 
-            label: "Placement Dashboard", icon: LayoutDashboard, href: "/admin/chms/dashboard", permission: "CHMS", group: "Campus & Careers (Placements)", subRoutes: [
-                { label: "CHMS Dashboard", href: "/admin/chms/dashboard" },
-                { label: "Master Drives", href: "/admin/campus-drives" }
-            ]
-        },
-        { label: "Jobs & Opportunities", icon: Briefcase, href: "/admin/jobs", permission: "JOBS", group: "Campus & Careers (Placements)" },
-        { 
-            label: "Partners", icon: Building2, href: "/admin/companies", permission: "COMPANIES", group: "Campus & Careers (Placements)", subRoutes: [
-                { label: "Companies", href: "/admin/companies" },
-                { label: "Institutes", href: "/admin/institutes" }
-            ]
-        },
-        { 
-            label: "Interviews", icon: Users, href: "/admin/interviews", permission: "INTERVIEWS", group: "Campus & Careers (Placements)", subRoutes: [
-                { label: "Standard Interviews", href: "/admin/interviews" },
-                { label: "AI Interviews", href: "/admin/ai-interviews" }
-            ]
-        },
-
-        // --- 4. Operations & Automations ---
-        { 
-            label: "Operations Center", icon: ListTodo, href: "/admin/operations", permission: "ADMIN", group: "Operations & Automations", subRoutes: [
-                { label: "Operations Center", href: "/admin/operations" },
-                { label: "Approval Center", href: "/admin/approvals" },
-                { label: "Tasks", href: "/admin/tasks" },
-                { label: "Meetings", href: "/admin/meetings" }
-            ]
-        },
-        { 
-            label: "Support & Comms", icon: Inbox, href: "/admin/support", permission: "TICKETS", group: "Operations & Automations", subRoutes: [
-                { label: "Support Tickets", href: "/admin/support" },
-                { label: "Messages", href: "/admin/messages" }
-            ]
-        },
-        { label: "System Logs", icon: FileText, href: "/admin/audit-logs", permission: "SYSTEM_LOGS", group: "Operations & Automations" },
-        {
-            label: "Automation Studio", icon: Bot, href: "/admin/automation-studio", group: "Operations & Automations", customContent: (
-                <div className="space-y-1 mt-2">
-                    <Link
-                        href="/admin/automation-studio"
-                        className={cn("flex items-center space-x-3 px-3 py-2 rounded-xl transition-all duration-200 group", pathname === "/admin/automation-studio" ? "bg-primary/10 text-primary shadow-sm font-medium" : "text-muted-foreground hover:bg-muted/60 hover:text-foreground")}
-                    >
-                        <div className={cn("p-1.5 rounded-lg", pathname === "/admin/automation-studio" ? "bg-primary/20 text-primary" : "bg-muted text-muted-foreground group-hover:text-primary")}>
-                            <Workflow className="w-4 h-4" />
-                        </div>
-                        <span className="font-medium text-sm">Workflows</span>
-                    </Link>
-                    <Link
-                        href="/admin/automation-studio/knowledge"
-                        className={cn("flex items-center space-x-3 px-3 py-2 rounded-xl transition-all duration-200 group", pathname === "/admin/automation-studio/knowledge" ? "bg-primary/10 text-primary shadow-sm font-medium" : "text-muted-foreground hover:bg-muted/60 hover:text-foreground")}
-                    >
-                        <div className={cn("p-1.5 rounded-lg", pathname === "/admin/automation-studio/knowledge" ? "bg-primary/20 text-primary" : "bg-muted text-muted-foreground group-hover:text-primary")}>
-                            <Database className="w-4 h-4" />
-                        </div>
-                        <span className="font-medium text-sm">AI Knowledge</span>
-                    </Link>
-                    <Link
-                        href="/admin/automation-studio/integrations"
-                        className={cn("flex items-center space-x-3 px-3 py-2 rounded-xl transition-all duration-200 group", pathname === "/admin/automation-studio/integrations" ? "bg-primary/10 text-primary shadow-sm font-medium" : "text-muted-foreground hover:bg-muted/60 hover:text-foreground")}
-                    >
-                        <div className={cn("p-1.5 rounded-lg", pathname === "/admin/automation-studio/integrations" ? "bg-primary/20 text-primary" : "bg-muted text-muted-foreground group-hover:text-primary")}>
-                            <Key className="w-4 h-4" />
-                        </div>
-                        <span className="font-medium text-sm">Integrations</span>
-                    </Link>
-                </div>
-            ), permission: "AUTOMATION_STUDIO"
-        },
-
-        // --- 5. Finance & Administration ---
-        { 
-            label: "Finance & Revenue", icon: CreditCard, href: "/admin/transactions", permission: "FINANCE", group: "Finance & Administration", subRoutes: [
-                { label: "Transactions", href: "/admin/transactions" },
-                { label: "Revenue Center", href: "/admin/revenue" },
-                { label: "Coupons", href: "/admin/coupons" }
-            ]
-        },
-        { 
-            label: "User Management", icon: Users, href: "/admin/users", permission: "ADMIN", group: "Finance & Administration", subRoutes: [
-                { label: "All Users", href: "/admin/users" },
-                { label: "Students", href: "/admin/students" },
-                { label: "Users & Roles", href: "/admin/roles" }
-            ]
-        },
-        { 
-            label: "Franchise Network", 
-            icon: Building2, 
-            href: user?.role === 'FRANCHISE_ADMIN' && user?.instituteId 
-                ? `/admin/franchise/${user.instituteId}` 
-                : (user as any)?.franchiseId ? `/admin/franchise/${(user as any).franchiseId}` : "/admin/franchise", 
-            permission: "ADMIN", 
-            group: "Finance & Administration",
-            subRoutes: [
-                { label: "Franchise Management", href: user?.role === 'FRANCHISE_ADMIN' && user?.instituteId ? `/admin/franchise/${user.instituteId}` : (user as any)?.franchiseId ? `/admin/franchise/${(user as any).franchiseId}` : "/admin/franchise" },
-                { label: "Franchise Resources", href: "/admin/franchise/resources" }
-            ]
-        },
-        { 
-            label: "CMS & Website Builder", icon: Globe, href: "/admin/cms", permission: "CMS_MANAGER", group: "Finance & Administration", subRoutes: [
-                { label: "CMS Manager", href: "/admin/cms" },
-                { label: "Page Builder", href: "/admin/cms/pages" },
-                { label: "Blogs", href: "/admin/blogs/dashboard" },
-                { label: "Events & Webinars", href: "/admin/events" },
-                { label: "Gallery", href: "/admin/gallery" },
-                { label: "Success Stories", href: "/admin/success-stories" }
-            ]
-        },
-        { 
-            label: "Settings & Compliance", icon: Settings, href: "/admin/settings", permission: "SETTINGS", group: "Finance & Administration", subRoutes: [
-                { label: "System Settings", href: "/admin/settings" },
-                { label: "Documents", href: "/admin/documents" },
-                { label: "GDPR & Compliance", href: "/admin/compliance" }
-            ]
-        }
-    ]
+        
+        { label: "Dashboard", href: "/admin", permission: "DASHBOARD" },
+        { label: "Courses & Training",  href: "/admin/courses", permission: "COURSES"},
+        { label: "Training Manager", href: "/admin/training" }, 
+         { label: "Batches & Live Sessions",  href: "/admin/batches", permission: "BATCHES"},
+          { label: "Live Classes", href: "/admin/live-classes" },
+         { label: "Skillcasts", href: "/admin/skillcasts" },
+          {  label: "Projects & Assessments", href: "/admin/projects", permission: "COURSES"}, 
+         { label: "Assessments", href: "/admin/assessments" },
+        { label: "Student Resources", href: "/admin/library", permission: "LIBRARY"},
+        { label: "Certificates", href: "/admin/certificates" },
+         { label: "Reviews", href: "/admin/reviews" },
+          { label: "Jobs & Opportunities",  href: "/admin/jobs", permission: "JOBS"},
+        {  label: "Partners", href: "/admin/companies", permission: "COMPANIES"}, 
+          {  label: "Interviews",  href: "/admin/interviews", permission: "INTERVIEWS", },
+         { label: "AI Interviews", href: "/admin/ai-interviews" },
+        { label: "Finance & Revenue", href: "/admin/transactions", permission: "FINANCE"}, 
+        { label: "Revenue Center", href: "/admin/revenue" },
+       { label: "Coupons", href: "/admin/coupons" },
+      { label: "User Management", href: "/admin/users", permission: "ADMIN"},
+     { label: "All Users", href: "/admin/users" },
+     { label: "Students", href: "/admin/students" },
+      { label: "Users & Roles", href: "/admin/roles" },
+         { label: "Blogs", href: "/admin/blogs/dashboard" },
+         { label: "Events & Webinars", href: "/admin/events" },
+       { label: "Gallery", href: "/admin/gallery" },
+           { label: "Success Stories", href: "/admin/success-stories" },
+        {  label: "Settings & Compliance", href: "/admin/settings", permission: "SETTINGS"},]
 
     const availableRoutes = routes.filter(route => {
         if (route.permission && !hasPermission(route.permission)) return false
@@ -392,13 +243,13 @@ export function AdminSidebar({ className, isCollapsed = false, onToggleCollapse 
                                                 href={route.href}
                                                 className={cn(
                                                     "text-sm flex items-center justify-between gap-3 px-3 py-2.5 rounded-md transition-all duration-200 group relative",
-                                                    isActive && !route.customContent
+                                                    isActive
                                                         ? "text-primary bg-primary/10 font-semibold"
                                                         : "text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-100 dark:hover:bg-slate-800"
                                                 )}
                                             >
                                                 <span className="flex min-w-0 items-center relative z-10">
-                                                    {route.icon && <route.icon className={cn("h-4 w-4 flex-shrink-0 transition-colors duration-200", isCollapsed ? "mx-auto" : "mr-3", isActive && !route.customContent ? "text-primary" : "text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300")} />}
+                                                    {route.icon && <route.icon className={cn("h-4 w-4 flex-shrink-0 transition-colors duration-200", isCollapsed ? "mx-auto" : "mr-3", isActive ? "text-primary" : "text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300")} />}
                                                     {!isCollapsed && <span className="truncate tracking-tight">{route.label}</span>}
                                                 </span>
 
@@ -433,11 +284,6 @@ export function AdminSidebar({ className, isCollapsed = false, onToggleCollapse 
                                                 </div>
                                             )}
 
-                                            {route.customContent && isActive && !isCollapsed && (
-                                                <div className="ml-8 mt-1 space-y-1">
-                                                    {route.customContent}
-                                                </div>
-                                            )}
                                         </div>
                                     )
                                 })}

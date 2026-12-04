@@ -214,7 +214,7 @@ export default function TalentPoolCandidatePage() {
                                                         </div>
                                                         <div className="h-8 w-px bg-slate-200"></div>
                                                         <Button size="sm" variant="outline" asChild>
-                                                            <Link href={`/student/career-hub/mock-interview/${interview.id}/feedback`} target="_blank">
+                                                            <Link href={`/interviews/${interview.id}/report`} target="_blank">
                                                                 Report <ExternalLink className="ml-1.5 h-3 w-3" />
                                                             </Link>
                                                         </Button>

@@ -96,7 +96,7 @@ export default function AdminDashboard() {
     const [isMounted, setIsMounted] = React.useState(false)
     const [layout, setLayout] = React.useState<WidgetId[]>(DEFAULT_LAYOUT)
     const [visibleWidgets, setVisibleWidgets] = React.useState<Record<WidgetId | string, boolean>>({
-        upcomingFees: true,
+        
         users: true,
         franchises: true,
         enrollments: true,

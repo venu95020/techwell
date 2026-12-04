@@ -12,7 +12,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://techwell.co.in"
 export const metadata: Metadata = {
   title: "IT & Business Consulting | Job Assistance | Techwell",
   description: "Accelerate your career and business with Techwell's expert Job Consultancy, Placement Assistance, and Enterprise IT & Business Strategy Consulting.",
-  keywords: ["Job Consultancy", "Placement Assistance", "Business Consulting", "IT Strategy", "Career Hub", "Techwell Consulting"],
+  keywords: ["Job Consultancy", "Placement Assistance", "Business Consulting", "IT Strategy", "Techwell Consulting"],
   alternates: {
     canonical: `${BASE_URL}/consultancy`,
   }
@@ -59,7 +59,7 @@ dangerouslySetInnerHTML={{ __html: JSON.stringify(consultancyJsonLd) }}
                 <Link href="/contact?type=business-consulting">Business Consulting <ChevronRight className="w-5 h-5 ml-2" /></Link>
               </Button>
               <Button asChild variant="outline" size="lg" className="h-14 px-8 rounded-xl font-bold border-slate-200 dark:border-slate-800">
-                <Link href="/register">Join Career Hub</Link>
+                <Link href="/register">Get Started</Link>
               </Button>
             </div>
           </div>

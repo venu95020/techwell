@@ -67,18 +67,13 @@ export function Header() {
             href: "/jobs"
         },
         {
-            name: "Career Hub",
+            name: "AI Interviews",
             href: "/interviews",
             icon: <Briefcase className="h-4 w-4 text-emerald-500" />,
             items: [
-                { name: "Career Guide", href: "/career-guide", desc: "Central hub for career enquiries, placements & guidance." },
                 { name: "AI Mock Interviews", href: "/interviews", desc: "AI, Resume & JD based voice mock interviews." },
                 { name: "Resume Builder", href: "/resume-builder", desc: "AI builder, ATS checker & templates." },
-                { name: "Apply Jobs", href: "/jobs", desc: "Placement assistance, openings & tracking." },
-                { name: "Campus to Career", href: "https://elearnstack.com/", desc: "Aptitude prep & technical assessments.", external: true },
-                { name: "MNC Assessments", href: "https://elearnstack.com/", desc: "Prep for TCS, Infosys, Accenture & Deloitte.", external: true },
-                { name: "Test Series", href: "https://elearnstack.com/", desc: "Mock, practice & assessment tests.", external: true },
-                { name: "Competitive Exams", href: "https://elearnstack.com/", desc: "Government, Banking, SSC & RRB prep.", external: true }
+                { name: "Apply Jobs", href: "/jobs", desc: "Placement assistance, openings & tracking." }
             ]
         }
     ]

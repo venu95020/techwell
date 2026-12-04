@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Card } from "@/components/ui/card";
-import { Scale, Users, BookOpen, Briefcase, FileSignature, ShieldAlert, Zap, Building, GraduationCap, Server } from "lucide-react";
+import { Scale, Users, BookOpen, Briefcase, FileSignature, ShieldAlert, Zap, Building } from "lucide-react";
 
 export default function TermsAndConditionsPage() {
   const [activeTab, setActiveTab] = useState("general");
@@ -13,7 +13,6 @@ export default function TermsAndConditionsPage() {
     { id: "consultancy", label: "Consultancy & Recruitment", icon: Users },
     { id: "employers", label: "B2B & Employers", icon: Briefcase },
     { id: "campus", label: "Campus Drives", icon: Building },
-    { id: "career", label: "Career Hub & Mentorship", icon: GraduationCap },
     { id: "ai", label: "AI & Data Privacy", icon: Zap },
   ];
 
@@ -182,29 +181,6 @@ export default function TermsAndConditionsPage() {
                     <h3>5.1 Academic Integrity</h3>
                     <p>
                       Institutes are responsible for ensuring candidates do not engage in malpractice during Techwell-proctored online assessments. Techwell reserves the right to blacklist entire college batches if systemic cheating is detected via our AI Proctoring tools.
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {activeTab === "career" && (
-                <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 space-y-8">
-                  <div>
-                    <h2 className="text-3xl border-b pb-4 mb-6">6. Career Hub & Resume Builder</h2>
-                    <p>
-                      Techwell provides tools such as an AI Resume Builder and LinkedIn Profile Analyzer.
-                    </p>
-                  </div>
-                  <div>
-                    <h3>6.1 Template Usage</h3>
-                    <p>
-                      The resume templates provided are for personal use only. Users may not export and resell these templates.
-                    </p>
-                  </div>
-                  <div>
-                    <h3>6.2 AI Scoring Accuracy</h3>
-                    <p>
-                      The "ATS Compatibility Score" provided by our Career Hub is an algorithmic estimate. We do not guarantee that achieving a 100% score will result in an interview call from external companies, as hiring criteria vary wildly across organizations.
                     </p>
                   </div>
                 </div>

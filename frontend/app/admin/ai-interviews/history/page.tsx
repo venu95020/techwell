@@ -113,7 +113,7 @@ export default function AdminInterviewHistoryPage() {
                                                 {interview.status === 'COMPLETED' && (
                                                     <Button variant="outline" size="sm" asChild>
                                                         {/* Reuses the student feedback view which works based on interview ID */}
-                                                        <Link href={`/student/career-hub/mock-interview/${interview.id}/feedback`} target="_blank">
+                                                        <Link href={`/interviews/${interview.id}/report`} target="_blank">
                                                             View Report <ExternalLink className="ml-2 h-3 w-3" />
                                                         </Link>
                                                     </Button>

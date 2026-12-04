@@ -105,7 +105,7 @@ export default function EmployerCandidateAIHistoryPage({ params }: { params: { i
                                             <td className="px-6 py-4 text-right">
                                                 <Button variant="outline" size="sm" asChild>
                                                     {/* Employer views the same report template */}
-                                                    <Link href={`/student/career-hub/mock-interview/${interview.id}/feedback`} target="_blank">
+                                                    <Link href={`/interviews/${interview.id}/report`} target="_blank">
                                                         View Full Report <ExternalLink className="ml-2 h-3 w-3" />
                                                     </Link>
                                                 </Button>

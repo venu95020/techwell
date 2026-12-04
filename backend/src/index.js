@@ -122,8 +122,6 @@ app.use('/api/events', require('./routes/events.routes'));
 app.use('/api/staff', require('./routes/staff.routes'));
 app.use('/api/approvals', approvalsRoutes);
 app.use('/api/admin', require('./routes/admin.routes'));
-app.use('/api/consultancy', require('./routes/consultancy.routes'));
-app.use('/api/consulting-projects', require('./routes/consultingProjects.routes'));
 app.use('/api/gdpr', require('./routes/gdpr.routes'));
 app.use('/api/referrals', require('./routes/referrals.routes'));
 app.use('/api/rbac', require('./routes/rbac.routes'));

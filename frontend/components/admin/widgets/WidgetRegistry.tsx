@@ -144,18 +144,7 @@ export function WidgetRenderer({ id, stats }: WidgetRegistryProps) {
                     onClick={() => router.push('/admin/tasks')}
                 />
             )
-        case 'consulting':
-            return (
-                <MetricWidget 
-                    id="consulting"
-                    title="Consulting Projects"
-                    value={stats.activeProjects || 0}
-                    icon={BrainCircuit}
-                    colorScheme="green"
-                    subtitle="Active consulting"
-                    onClick={() => router.push('/admin/consulting')}
-                />
-            )
+       
         case 'supportTickets':
             return (
                 <MetricWidget 

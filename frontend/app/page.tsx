@@ -228,7 +228,7 @@ dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
                 <Badge className="bg-indigo-500 text-white border-none font-bold tracking-widest uppercase mb-4">For Individuals</Badge>
                 <h3 className="text-3xl md:text-4xl font-black leading-tight">Master Code.<br/>Secure Placements.</h3>
                 <p className="text-slate-300 text-lg leading-relaxed">
-                  Join the ultimate Career Hub. Our intensive IT Training Institute prepares you for the industry, while our Placement Assistance team ensures you land your dream job.
+                  Explore our intensive IT Training Institute and placement assistance programs to build job-ready skills and prepare for your career.
                 </p>
                 <div className="space-y-4">
                   <div className="flex items-center gap-4 bg-black/20 p-4 rounded-xl border border-white/5">
